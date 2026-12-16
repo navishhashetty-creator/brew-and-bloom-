@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --color-cream: #FFF1DE;
+  --color-cream-light: #FFF9F0;
+  --color-sage: #A8B5A2;
+  --color-sage-deep: #4A5F43;
+  --color-blush: #E9B8C5;
+  --color-blush-deep: #8A4356;
+  --color-coffee: #684735;
+  --color-coffee-dark: #3B261B;
+  --color-terracotta: #A84438;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF1DE;
+    color: #3B261B;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  :focus-visible {
+    outline: 2px solid #684735;
+    outline-offset: 2px;
+  }
+}
+
+/* =====================================================
+   Brew & Bloom Café — Compositor-Only Motion System
+   ===================================================== */
+@keyframes bloomRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes menuCardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bloomModalPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes offerCrossFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floralSway {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2.5deg) translate3d(2px, -3px, 0);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, 64px, 0) rotate(48deg);
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-bloom-rise {
+  animation: bloomRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-menu-reveal {
+  animation: menuCardReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: bloomModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-offer-slide {
+  animation: offerCrossFade 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-floral-sway {
+  animation: floralSway 7s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+.animate-petal-drift {
+  animation: petalDrift 9s ease-in-out infinite;
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 5.5s ease-in-out infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes tourZoomIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes tourZoomOut {
+  0% {
+    transform: scale(1.09) translate3d(1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tourPanRight {
+  0% {
+    transform: scale(1.07) translate3d(-2%, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(2%, -1%, 0);
+  }
+}
+
+@keyframes tourPanLeft {
+  0% {
+    transform: scale(1.07) translate3d(2%, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-2%, 1%, 0);
+  }
+}
+
+@keyframes tourProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-tour-zoom-in {
+  animation: tourZoomIn 5s ease-out forwards;
+}
+
+.animate-tour-zoom-out {
+  animation: tourZoomOut 5s ease-out forwards;
+}
+
+.animate-tour-pan-right {
+  animation: tourPanRight 5s ease-out forwards;
+}
+
+.animate-tour-pan-left {
+  animation: tourPanLeft 5s ease-out forwards;
+}
+
+.animate-tour-progress {
+  animation: tourProgress 4.5s linear forwards;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-bloom-rise,
+  .animate-menu-reveal,
+  .animate-modal-pop,
+  .animate-offer-slide,
+  .animate-floral-sway,
+  .animate-petal-drift,
+  .animate-subtle-float,
+  .animate-tour-zoom-in,
+  .animate-tour-zoom-out,
+  .animate-tour-pan-right,
+  .animate-tour-pan-left,
+  .animate-tour-progress {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes cursorRipple {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+}
+
+.animate-cursor-ripple {
+  animation: cursorRipple 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth custom botanical cursor on desktop fine pointers when enabled */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bloom-cursor-active,
+  .bloom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Custom scrollbar for subtle horizontal category tabs on narrow screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1f140e !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

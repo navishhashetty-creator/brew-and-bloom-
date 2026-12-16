@@ -1,0 +1,6 @@
+{
+  "name": "Brew & Bloom Café",
+  "description": "Sip. Snack. Socialise. A modern, floral and inclusive Gen-Z lifestyle café featuring Vegetarian, Non-Vegetarian, and Jain menus, community spaces, and curated experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
